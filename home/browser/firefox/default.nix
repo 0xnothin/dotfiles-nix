@@ -47,6 +47,9 @@
         moz = short: "https://addons.mozilla.org/firefox/downloads/latest/${short}/latest.xpi";
       in {
         "*".installation_mode = "blocked";
+        "focus-shield@jee.dev" = {
+          installation_mode = "allowed";
+        };
 
         "uBlock0@raymondhill.net" = {
           install_url = moz "ublock-origin";

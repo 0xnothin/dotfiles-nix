@@ -4,7 +4,6 @@
 }: {
   environment.systemPackages = with pkgs; [
     #  Global bash script
-    (writeShellScriptBin "cleanup-nix" (builtins.readFile ../../home/script/cleanup-nix.sh))
     (writeShellScriptBin "cleanup-node" (builtins.readFile ../../home/script/cleanup-node.sh))
     (writeShellScriptBin "powermenu" (builtins.readFile ../../home/script/powermenu.sh))
     (writeShellScriptBin "volume" (builtins.readFile ../../home/script/volume.sh))
