@@ -1,6 +1,5 @@
 {...}: {
   imports = [
-    ./tridactyl.nix
     ./profile.nix
   ];
   programs.firefox = {
@@ -42,14 +41,11 @@
         ];
       };
 
-      # Force install uBlock, NoScript, and Tridactyl
+      # Force install uBlock and NoScript
       ExtensionSettings = let
         moz = short: "https://addons.mozilla.org/firefox/downloads/latest/${short}/latest.xpi";
       in {
         "*".installation_mode = "blocked";
-        "focus-shield@jee.dev" = {
-          installation_mode = "allowed";
-        };
 
         "uBlock0@raymondhill.net" = {
           install_url = moz "ublock-origin";
@@ -59,12 +55,6 @@
 
         "{73a6fe31-595d-460b-a920-fcc0f8843232}" = {
           install_url = moz "noscript";
-          installation_mode = "force_installed";
-          updates_disabled = true;
-        };
-
-        "tridactyl.vim@cmcaine.co.uk" = {
-          install_url = moz "tridactyl-vim";
           installation_mode = "force_installed";
           updates_disabled = true;
         };

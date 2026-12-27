@@ -31,5 +31,21 @@
     interactiveShellInit = ''
       set -U fish_greeting
     '';
+    functions = {
+      fish_prompt = ''
+        set -l cwd (prompt_pwd --full-length-dirs=1 --dir-length=0)
+        set -l dir (string split -r / $cwd)[-1]
+        set -l branch (git symbolic-ref --short HEAD 2>/dev/null)
+
+        set_color brcyan
+        echo -n $dir
+        if test -n "$branch"
+            set_color brblack
+            echo -n " ($branch)"
+        end
+        set_color normal
+        echo -n "> "
+      '';
+    };
   };
 }
