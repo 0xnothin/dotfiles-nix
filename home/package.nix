@@ -1,8 +1,10 @@
 {pkgs}:
 with pkgs; [
-  obs-studio
+  # Apps
   brave
   telegram-desktop
+
+  # Security / Networking
   wireshark
   tcpdump
   nmap
@@ -13,4 +15,36 @@ with pkgs; [
   iw
   aircrack-ng
   esptool
+
+  # Media
+  obs-studio
+  pavucontrol
+  bluetui
+
+  # CLI Utilities
+  fastfetch
+  htop
+  htop-vim
+  btop
+
+  # Development Tools
+  neovim
+  python3
+  nodejs_22
+  pnpm
+  bun
+  tree-sitter
+  typescript
+  typescript-language-server
+  lua-language-server
+  astro-language-server
+  vue-language-server
+  # flutter
+  # dart
+  # docker-compose
+  nixd
+  alejandra
+  zig
+  zls
 ]
+
