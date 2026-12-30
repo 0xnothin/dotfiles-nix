@@ -1,11 +1,11 @@
 let
-  sett = import ../../settings.nix;
+  config = import ../../config.nix;
 in {
   programs.qutebrowser = {
     enable = true;
     settings = {
-      url.start_pages = [sett.start_page];
-      url.default_page = sett.start_page;
+      url.start_pages = [config.start_page];
+      url.default_page = config.start_page;
     };
 
     # Inject your config.py directly
@@ -55,15 +55,15 @@ in {
         "!indexof": "https://www.google.com/search?q=intitle%3A%22index+of%22+{}",
       }
 
-      c.colors.completion.fg = "${sett.color.foreground}"
-      c.colors.completion.odd.bg = "${sett.color.background}"
-      c.colors.completion.even.bg = "${sett.color.background}"
-      c.colors.statusbar.normal.bg = "${sett.color.background}"
-      c.colors.statusbar.normal.fg = "${sett.color.foreground}"
-      c.colors.statusbar.insert.bg = "${sett.color.aqua}"
-      c.colors.statusbar.insert.fg = "${sett.color.background}"
-      c.colors.tabs.bar.bg = "${sett.color.background}"
-      c.colors.tabs.selected.odd.bg = "${sett.color.aqua}"
+      c.colors.completion.fg = "${config.color.foreground}"
+      c.colors.completion.odd.bg = "${config.color.background}"
+      c.colors.completion.even.bg = "${config.color.background}"
+      c.colors.statusbar.normal.bg = "${config.color.background}"
+      c.colors.statusbar.normal.fg = "${config.color.foreground}"
+      c.colors.statusbar.insert.bg = "${config.color.aqua}"
+      c.colors.statusbar.insert.fg = "${config.color.background}"
+      c.colors.tabs.bar.bg = "${config.color.background}"
+      c.colors.tabs.selected.odd.bg = "${config.color.aqua}"
 
       c.content.blocking.method = 'adblock'
       c.content.blocking.adblock.lists = [

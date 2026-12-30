@@ -1,6 +1,6 @@
 {pkgs, ...}: let
   package = import ./package.nix {inherit pkgs;};
-  setting = import ./settings.nix;
+  config = import ./config.nix;
 in {
   imports = [
     ./sway
@@ -10,8 +10,8 @@ in {
     ./theme.nix
   ];
 
-  home.username = setting.user.username;
-  home.homeDirectory = setting.homeDir;
+  home.username = config.user.username;
+  home.homeDirectory = config.homeDir;
   home.packages = package;
   # home.sessionVariables = {
   #   # [INFO] Keep dart and flutter sharing one pub cache

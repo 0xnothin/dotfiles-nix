@@ -1,10 +1,10 @@
 let
-  settings = import ../../home/settings.nix;
+  config = import ../../home/config.nix;
 in {
-  users.users.${settings.user.username} = {
+  users.users.${config.user.username} = {
     isNormalUser = true;
-    home = settings.homeDir;
-    description = settings.user.username;
+    home = config.homeDir;
+    description = config.user.username;
     extraGroups = ["wheel" "networkmanager" "dialout" "docker"];
   };
 

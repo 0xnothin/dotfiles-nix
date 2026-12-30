@@ -1,14 +1,14 @@
 let
-  settings = import ../settings.nix;
+  config = import ../config.nix;
 in {
   services.mako = {
     enable = true;
 
-    settings = {
-      background-color = settings.color.background;
-      text-color = settings.color.foreground;
-      border-color = settings.color.primary;
-      progress-color = settings.color.primary;
+    config = {
+      background-color = config.color.background;
+      text-color = config.color.foreground;
+      border-color = config.color.primary;
+      progress-color = config.color.primary;
       font = "JetBrainsMono Nerd Font 10";
       default-timeout = 5000;
       border-size = 0;

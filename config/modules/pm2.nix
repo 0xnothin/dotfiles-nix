@@ -1,5 +1,5 @@
 {pkgs, ...}: let
-  settings = import ../../home/settings.nix;
+  config = import ../../home/config.nix;
 in {
   systemd.services.pm2 = {
     description = "PM2 process manager";
@@ -8,10 +8,10 @@ in {
 
     serviceConfig = {
       Type = "forking";
-      User = settings.user.username;
+      User = config.user.username;
 
       Environment = [
-        "PM2_HOME=${settings.homeDir}/.pm2"
+        "PM2_HOME=${config.homeDir}/.pm2"
         "PATH=${pkgs.nodejs}/bin:${pkgs.pm2}/bin"
       ];
 
