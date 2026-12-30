@@ -1,5 +1,5 @@
 {inputs, ...}: let
-  config = import ../../home/config.nix;
+  config = import ../../config.nix;
 in {
   imports = [
     inputs.home-manager.nixosModules.home-manager
