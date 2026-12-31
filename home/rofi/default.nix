@@ -1,8 +1,9 @@
 {
   pkgs,
+  config,
   ...
 }: let
-  config = import ../config.nix;
+  cf = import ../config.nix;
 in {
   programs.rofi = {
     enable = true;
@@ -11,16 +12,16 @@ in {
       inherit (config.lib.formats.rasi) mkLiteral;
     in {
       "*" = {
-        background = mkLiteral config.color.background;
-        foreground = mkLiteral config.color.foreground;
-        foreground-alt = mkLiteral config.color.foreground;
-        primary = mkLiteral config.color.foreground;
+        background = mkLiteral cf.color.background;
+        foreground = mkLiteral cf.color.foreground;
+        foreground-alt = mkLiteral cf.color.foreground;
+        primary = mkLiteral cf.color.foreground;
 
         background-color = mkLiteral "transparent";
         text-color = mkLiteral "@foreground";
         accent-color = mkLiteral "@foreground";
 
-        radius = mkLiteral config.style.radius;
+        radius = mkLiteral cf.style.radius;
         margin = 0;
         padding = 0;
         spacing = 0;
@@ -47,7 +48,7 @@ in {
       imagebox = {
         padding = mkLiteral "10px";
         background-color = mkLiteral "transparent";
-        background-image = mkLiteral "url('${config.homeDir}/Wallpaper/gruvbox-village.jpg', height)";
+        background-image = mkLiteral "url('${cf.homeDir}/Wallpaper/gruvbox-village.jpg', height)";
         orientation = mkLiteral "vertical";
         children = mkLiteral "[inputbar, mode-switcher]";
       };
