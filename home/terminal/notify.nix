@@ -1,10 +1,10 @@
 let
-  config = import ../../config.nix;
+  config = import ../config.nix;
 in {
   services.mako = {
     enable = true;
 
-    config = {
+    settings = {
       background-color = config.color.background;
       text-color = config.color.foreground;
       border-color = config.color.primary;

@@ -1,5 +1,5 @@
 let
-  config = import ../../config.nix;
+  config = import ../../home/config.nix;
 in {
   users.users.${config.user.username} = {
     isNormalUser = true;

@@ -1,6 +1,6 @@
 {pkgs, ...}: let
   package = import ./package.nix {inherit pkgs;};
-  config = import ../config.nix;
+  config = import ./config.nix;
 in {
   imports = [
     ./sway

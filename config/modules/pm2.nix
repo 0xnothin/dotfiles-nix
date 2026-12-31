@@ -1,5 +1,5 @@
 {pkgs, ...}: let
-  config = import ../../config.nix;
+  config = import ../../home/config.nix;
 in {
   systemd.services.pm2 = {
     description = "PM2 process manager";

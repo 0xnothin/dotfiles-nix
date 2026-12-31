@@ -1,9 +1,9 @@
 let
-  config = import ../../config.nix;
+  config = import ../config.nix;
 in {
   programs.kitty = {
     enable = true;
-    config = {
+    settings = {
       font_size = 9.0;
       font_family = "Souce Code Pro";
       adjust_line_height = "100%";
