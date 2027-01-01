@@ -7,20 +7,14 @@ rec {
   homeDir = "/home/jee";
   dotfilesPath = "${homeDir}/.dotfiles";
 
-  monitor = {
-    internal = "eDP-1";
-    external = "HDMI-A-1";
-  };
-
   style = {
     radius = "0px";
     opacity = 1.75;
   };
 
-  start_page = "${dotfilesPath}/home/blank-page.html";
+  start_page = "${dotfilesPath}/home/browser/blank-page.html";
 
   color = {
-    backgroundRgb = "rgba(40, 40, 40, 0.9)";
     background = "#1d2021";
     backgroundLight = "#3c3836";
     foreground = "#ebdbb2";

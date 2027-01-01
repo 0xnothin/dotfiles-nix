@@ -6,6 +6,7 @@
 
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = ["nix-command" "flakes"];
+  programs.fish.enable = true;
 
   hardware.bluetooth.enable = true;
   boot.loader.systemd-boot.enable = true;

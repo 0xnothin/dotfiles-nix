@@ -17,7 +17,7 @@ in {
       config.set("colors.webpage.darkmode.policy.page", "smart")
 
       config.set('auto_save.session', True)
-      config.set('content.user_stylesheets', ['~/.dotfiles/home/qutebrowser/style.css'])
+      config.set('content.user_stylesheets', ['${config.dotfilesPath}/home/qutebrowser/style.css'])
       config.bind('<Alt-r>', 'config-source')
 
       config.bind(',m','spawn umpv {url}') # for block ads yt (play using umpv)
