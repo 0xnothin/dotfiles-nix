@@ -23,7 +23,6 @@ with pkgs; [
 
   # CLI Utilities
   fastfetch
-  htop
   htop-vim
   btop
 
